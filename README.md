@@ -16,5 +16,5 @@ cat visually reviewed. Domestic cats only. Works the reviewer was unsure about, 
 
 ## Deploy
 
-Static site, no build. On Netlify: Add new site → Import from Git → pick this repo
-(build command empty, publish directory `.`). Or drag this folder onto app.netlify.com/drop.
+Static site, no build step. On Vercel: Add New → Project → import this GitHub repo, keep the
+"Other" framework preset with no build command, and deploy. `vercel.json` only sets caching for `cats.json`.
