@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How we found the cats · Cats in NGA Art</title>
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#ffd23f">
+
+<meta name="description" content="How 448 National Gallery of Art works with cats were found: museum records, two AI vision models, and a person checking every cat by eye.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#191919);--ink:light-dark(#191919,#efefef);--ink2:light-dark(#5f5f5f,#a3a3a3);--rule:light-dark(#e4e4e4,#333333);--chip:light-dark(#f4f4f4,#242424);
+--c0:light-dark(#257de0,#338ced);--c1:light-dark(#f47230,#e76624);--c2:light-dark(#00a383,#00a888);--c3:light-dark(#5a3ea8,#c25dc4);--hi:#ffd23f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 Inter,system-ui,sans-serif}
+.band{padding:clamp(22px,3.5vw,48px) max(4vw,16px);max-width:880px;margin:0 auto}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;margin-bottom:22px}
+.nav a{color:var(--ink);font-weight:600}
+.logo{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:600 20px/1 Fraunces,Georgia,serif;letter-spacing:-.01em}.logo:hover .logo-mark{transform:rotate(-8deg)}.logo-mark{flex:none;transition:transform .25s cubic-bezier(.2,1.6,.4,1)}
+h1{font:600 clamp(32px,4.6vw,50px)/1.06 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+h2{font:600 clamp(22px,2.6vw,28px)/1.2 Fraunces,Georgia,serif;margin:46px 0 10px}
+h3{font:600 17px/1.3 Inter,sans-serif;margin:24px 0 4px}
+p{margin:0 0 14px;max-width:68ch}
+.lede{font-size:19px;color:var(--ink2)}
+a{color:var(--ink)}
+.k{color:var(--ink2)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px 28px;margin:26px 0 0;padding:14px 0 0;border-top:1px solid var(--rule)}
+.figs b{display:block;font:600 clamp(24px,2.8vw,32px)/1.1 Inter,sans-serif;font-variant-numeric:tabular-nums}
+.figs span{font-size:13px;color:var(--ink2)}
+/* the pipeline */
+.flow{list-style:none;margin:22px 0 0;padding:0;counter-reset:s;position:relative}
+.flow>li{position:relative;padding:0 0 26px 58px;counter-increment:s}
+.flow>li::before{content:counter(s);position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:600 16px Inter,sans-serif;color:#fff;background:var(--c);z-index:1}
+.flow>li::after{content:"";position:absolute;left:19px;top:40px;bottom:0;width:2px;background:var(--rule)}
+.flow>li:last-child::after{display:none}
+.flow h3{margin:7px 0 4px}
+.flow .who{display:inline-block;font:600 11px/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:999px;background:var(--chip);color:var(--ink2);margin-left:6px;vertical-align:2px}
+.flow .who.h{background:var(--hi);color:#191919}
+.flow p{margin:0 0 6px}
+.flow .n{font-size:15px;color:var(--ink2)}
+.flow .n b{color:var(--ink);font-variant-numeric:tabular-nums}
+/* precision bars */
+.bars{margin:14px 0 8px;display:grid;gap:8px;max-width:520px}
+.bar{display:grid;grid-template-columns:5.5em 1fr 3.2em;align-items:center;gap:10px;font-size:14px}
+.bar i{display:block;height:14px;border-radius:0 4px 4px 0;background:var(--c0)}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.track{background:var(--chip);border-radius:0 4px 4px 0}
+table{border-collapse:collapse;font-size:15px;margin:10px 0 16px;width:100%;max-width:560px}
+td,th{padding:7px 10px 7px 0;border-bottom:1px solid var(--rule);text-align:left}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--hi);padding:2px 0 2px 14px;margin:18px 0}
+.foot{font-size:14px;color:var(--ink2);border-top:1px solid var(--rule);margin-top:44px;padding-top:16px}
+</style>
+</head>
+<body>
+<main class="band">
+  <nav class="nav"><a class="logo" href="./" aria-label="Cats in NGA Art, home"><svg viewBox="0 0 64 64" width="38" height="38" aria-hidden="true" class="logo-mark"><circle cx="32" cy="32" r="31" fill="#ffd23f"/><g fill="#191919"><path d="M19.5 9.5 L21.5 21 L27 17.5 Z"/><path d="M38.5 9.5 L36.5 21 L31 17.5 Z"/><ellipse cx="29" cy="23" rx="9.6" ry="8.4"/><path d="M21.5 27.5 Q15.5 41 18.5 52.5 Q19.5 54.5 22 54.5 L36.5 54.5 Q39.5 54.5 40 52 Q42.5 41 36.5 27.5 Q29 32 21.5 27.5 Z"/><path d="M39 52.5 Q49.5 53.5 50.5 45 Q51.5 37.5 46 34" stroke="#191919" stroke-width="4.2" fill="none" stroke-linecap="round"/></g><g fill="#ffd23f"><ellipse cx="25.3" cy="22.4" rx="1.5" ry="2.1"/><ellipse cx="32.7" cy="22.4" rx="1.5" ry="2.1"/></g></svg>
+
+<span>Cats in NGA Art</span></a><a href="index.html">← Back to the timeline</a></nav>
+
+  <h1>How we found the cats</h1>
+  <p class="lede">Museum records say what a picture is about, not everything that's in it. A cat asleep by the fire or slipping past in a street scene often goes unmentioned. To find them, we combined the museum's own records, two AI vision models and a person who looked at every cat.</p>
+
+  <div class="figs">
+    <div><b>448</b><span>works with at least one domestic cat</span></div>
+    <div><b>852</b><span>cats counted</span></div>
+    <div><b>35</b><span>works whose records never mention the cat</span></div>
+    <div><b>497</b><span>cats the AI missed, outlined by hand</span></div>
+  </div>
+
+  <p style="margin-top:22px">This is the sister project to <a href="https://dogsofnga.netlify.app/">Dogs in NGA Art</a>, and it uses the same method. Three things were done differently for cats: the slower, more thorough search ran on every known cat from the start; the AI's second opinion was taught cat look-alikes (dogs, tigers, leopards, owls, squirrels, mice); and all the human checking happened in one pass.</p>
+
+  <h2>The process</h2>
+  <ol class="flow">
+    <li style="--c:var(--c3)">
+      <h3>Read the museum's records <span class="who">Text search</span></h3>
+      <p>We searched the National Gallery of Art's <a href="https://github.com/NationalGalleryOfArt/opendata">open data</a> (December 2026 release): each primary image's alt text, the work's keywords and themes, and its title, for "cat", "kitten", "tabby" and the French, German and Italian words (chat, Katze, gatto). Uses of the word that aren't a cat were set aside: cat's cradle, cattails, polecats and civet cats, the cat's-claw plant, the poet Jacob Cats, Kitty Hawk.</p>
+      <p>Lions, tigers, leopards and other wild cats, sphinxes and chimeras went to a separate list. They aren't counted here.</p>
+      <p class="n">Result: <b>513 images</b> whose records mention a domestic cat, and <b>1,244</b> that mention another kind of cat.</p>
+    </li>
+    <li style="--c:var(--c0)">
+      <h3>Find where the known cats are <span class="who">AI model 1 + 2</span></h3>
+      <p>For the 513, the two models (described below) looked for the cat, searching each picture whole and again in four overlapping quarters, which catches smaller cats.</p>
+      <p class="n">Result: the models found the cat in <b>174 of 513</b> works, about a third. They did best on photographs and paintings and worst on prints, drawings and Index of American Design watercolors.</p>
+    </li>
+    <li style="--c:var(--c0)">
+      <h3>Scan every other image <span class="who">AI model 1 + 2</span></h3>
+      <p>Every other primary image in the collection, <b>119,886</b> in all, was checked for cats. The detector saw something cat-like in 2,252; a find had to pass both models to count.</p>
+      <p class="n">Result: <b>82 works flagged</b> as possibly showing a cat the records don't mention.</p>
+    </li>
+    <li style="--c:var(--c1)">
+      <h3>Check every cat by eye <span class="who h">Human in the loop</span></h3>
+      <p>An NGA staff member went through all 595 pictures in one review, box by box: confirming real cats, rejecting look-alikes (dogs, lambs, a raccoon, a hen, lions and leopards), and drawing a box around every cat the models missed. Pictures where boxes overlapped were checked again, and for a few crowded pictures the reviewer gave the count directly.</p>
+      <p class="n">Result: <b>448 works</b> with <b>852</b> cats. <b>497</b> of the outlined cats were drawn by hand. <b>125</b> works whose records or scan suggested a cat show no domestic cat, and <b>21</b> remain undecided and are left out.</p>
+    </li>
+    <li style="--c:var(--c2)">
+      <h3>Measure and map <span class="who">Data</span></h3>
+      <p>Each cat's box gives its share of the picture, which sets the size of its circle on the timeline and drives the zoom when you click a work. Each work is placed at the middle of its date range.</p>
+    </li>
+  </ol>
+
+  <h2>The models</h2>
+  <h3>1. An object detector: YOLO11x</h3>
+  <p>A general-purpose detector from <a href="https://github.com/ultralytics/ultralytics">Ultralytics</a>, trained on COCO, a large collection of everyday photographs labeled with 80 kinds of objects, one of which is "cat". It draws a box around anything it thinks is a cat and gives a confidence score.</p>
+  <h3>2. A second opinion: OpenCLIP ViT-L/14</h3>
+  <p>An image–text model from the <a href="https://github.com/mlfoundations/open_clip">OpenCLIP</a> project, trained on the DataComp-XL collection of image–caption pairs. For each box the detector proposed, it compared the crop against "a cat" and a list of look-alikes: a dog, a tiger, a leopard, a lion, an owl, a squirrel, a mouse or rat, a fox, a rabbit, a monkey, a putto, a cushion and others. Agreement between the two models set a find's confidence level.</p>
+
+  <h3>How accurate were they?</h3>
+  <p>Of the 82 works the scan flagged in step 3, the share that really showed a cat:</p>
+  <div class="bars" role="img" aria-label="Share of flagged works that really showed a cat: High 75%, Medium 52%, Low 22%">
+    <div class="bar"><span>High</span><span class="track"><i style="width:75%"></i></span><span>75%</span></div>
+    <div class="bar"><span>Medium</span><span class="track"><i style="width:52%"></i></span><span>52%</span></div>
+    <div class="bar"><span>Low</span><span class="track"><i style="width:22%"></i></span><span>22%</span></div>
+  </div>
+  <p class="k" style="font-size:15px">Overall, 35 of 82 (43%) were right, a little below the dog scan's 48%. Common false alarms were dogs, lambs and Muybridge's raccoons.</p>
+  <p>And the models missed much more than they found: on works where the records said a cat was present, they found it in about a third, and well over half the outlined cats on this site were drawn by hand.</p>
+
+  <div class="note"><p style="margin:0"><b>Why a human in the loop.</b> On their own, the models would have listed dozens of works with no cat and missed most of the cats that are there. They were useful for pointing a person at the right corners of 120,000 pictures. Every cat on this site was confirmed by a person looking at the artwork.</p></div>
+
+  <h2>What this list is, and isn't</h2>
+  <ul>
+    <li>It is a reviewed list, not a guaranteed census. Cats that both the models and the records missed, and that the reviewer didn't spot, aren't counted.</li>
+    <li>Domestic cats only. Wild and mythological cats are kept in a separate list.</li>
+    <li>Most counts are one box per cat. In a few crowded pictures the reviewer gave the count, and two of those are estimates (about 36 and about 26 cats).</li>
+    <li>The 21 works the reviewer couldn't decide on, one work with no date and one with no outlined cats are not on the timeline.</li>
+    <li>Images come from NGA's image service and are shown at no more than 900 pixels on the long side, for research use.</li>
+  </ul>
+
+  <p class="foot">Data: National Gallery of Art open data, December 2026. Images: National Gallery of Art IIIF image service, at up to 900 pixels. Models: Ultralytics YOLO11x; OpenCLIP ViT-L/14 trained on DataComp-XL. The scan scripts and this site were built with the help of Claude, Anthropic's AI assistant.</p>
+</main>
+</body>
+</html>

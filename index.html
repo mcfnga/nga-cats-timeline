@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cats in NGA Art</title>
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#ffd23f">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  work: a museum data graphic, newspaper-desk standard
+   IDEA   a collection timeline: every work hung on a line of years, the cat's share of the picture as the circle
+   PICTURE one wide beeswarm across the page; circles = works, area = cat's share, color = classification
+   COLOUR white ground, near-black ink; validated 4-hue categorical set + hollow gray for "Other"
+   TYPE   Fraunces for the title, Inter for everything else
+   LAYOUT finding title + key figures, legend row, the swarm full width, notes and data table below; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#191919);--ink:light-dark(#191919,#efefef);--ink2:light-dark(#5f5f5f,#a3a3a3);--rule:light-dark(#e4e4e4,#333333);--chip:light-dark(#f4f4f4,#242424);
+--c0:light-dark(#257de0,#338ced);--c1:light-dark(#f47230,#e76624);--c2:light-dark(#00a383,#00a888);--c3:light-dark(#5a3ea8,#c25dc4);--c4:light-dark(#8c8c8c,#8a8a8a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,3.5vw,48px) max(4vw,16px);max-width:1320px;margin:0 auto}
+h1{font:600 clamp(30px,4.2vw,46px)/1.06 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance;max-width:24ch}
+.lede{margin:0;color:var(--ink2);max-width:68ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:12px 28px;margin:22px 0 0;padding:14px 0 0;border-top:1px solid var(--rule)}
+.figs b{display:block;font:600 clamp(24px,2.6vw,30px)/1.1 Inter,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.figs span{font-size:13px;color:var(--ink2)}
+</style>
+<header class="band" style="padding-bottom:8px">
+  <nav class="nav"><a class="logo" href="./" aria-label="Cats in NGA Art, home"><svg viewBox="0 0 64 64" width="38" height="38" aria-hidden="true" class="logo-mark"><circle cx="32" cy="32" r="31" fill="#ffd23f"/><g fill="#191919"><path d="M19.5 9.5 L21.5 21 L27 17.5 Z"/><path d="M38.5 9.5 L36.5 21 L31 17.5 Z"/><ellipse cx="29" cy="23" rx="9.6" ry="8.4"/><path d="M21.5 27.5 Q15.5 41 18.5 52.5 Q19.5 54.5 22 54.5 L36.5 54.5 Q39.5 54.5 40 52 Q42.5 41 36.5 27.5 Q29 32 21.5 27.5 Z"/><path d="M39 52.5 Q49.5 53.5 50.5 45 Q51.5 37.5 46 34" stroke="#191919" stroke-width="4.2" fill="none" stroke-linecap="round"/></g><g fill="#ffd23f"><ellipse cx="25.3" cy="22.4" rx="1.5" ry="2.1"/><ellipse cx="32.7" cy="22.4" rx="1.5" ry="2.1"/></g></svg>
+
+<span>Cats in NGA Art</span></a><a href="about.html">How we found the cats →</a></nav>
+  <h1>Prints carry the cats for five centuries, until photographs pull ahead after 1950</h1>
+  <p class="lede">Each circle is a National Gallery of Art work that shows a cat, placed at the year it was made. A circle's area is how much of the picture the cat covers; four in ten cats are small details. Hover over a circle for the work, or click or tap it to find the cat.</p>
+  <div class="figs" id="figs"></div>
+</header>
+
+<style>
+.legend{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--rule);background:var(--chip);color:var(--ink);border-radius:999px;padding:6px 13px 6px 9px;font:500 14px Inter,sans-serif;cursor:pointer;min-height:40px}
+.chip i{width:13px;height:13px;border-radius:50%;flex:none}
+.chip.off{opacity:.38}
+.chip:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.chip em{font-style:normal;color:var(--ink2);font-variant-numeric:tabular-nums}
+.sizes{display:flex;align-items:flex-end;gap:14px;margin-left:auto;font-size:13px;color:var(--ink2)}
+.sizes div{display:flex;flex-direction:column;align-items:center;gap:4px}
+.sizes svg{display:block}
+.ctl{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:14px}
+.ctl label{font-size:14px;color:var(--ink2);display:flex;gap:6px;align-items:center;min-height:32px}
+.find-row{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 16px;align-items:stretch}
+.srch{position:relative;flex:1 1 280px;max-width:460px;display:flex;align-items:center;border:1px solid var(--rule);border-radius:999px;background:var(--bg);padding:0 14px;gap:8px;color:var(--ink2)}
+.srch:focus-within{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.srch input{flex:1;border:0;background:none;color:var(--ink);font:400 16px Inter,sans-serif;min-height:46px;outline:none}
+.srch ul{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:20;list-style:none;margin:0;padding:6px;background:var(--bg);border:1px solid var(--rule);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.18);max-height:min(60vh,420px);overflow:auto}
+.srch li{padding:8px 10px;border-radius:8px;cursor:pointer;font-size:14px;line-height:1.35;color:var(--ink)}
+.srch li span{display:block;color:var(--ink2);font-size:13px}
+.srch li[aria-selected="true"],.srch li:hover{background:var(--chip)}
+.srch li.none{cursor:default;color:var(--ink2)}
+.srch li.none:hover{background:none}
+.srch mark{background:#ffd23f;color:#191919;border-radius:2px}
+.rand{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;border:0;background:#ffd23f;color:#191919;font:600 15px Inter,sans-serif;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.15);transition:transform .15s}
+.rand:hover{transform:translateY(-1px)}.rand:active{transform:translateY(1px)}
+.rand:hover svg{animation:dvWag .5s ease-in-out 2}
+.rand:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.skel{position:relative;height:clamp(320px,48vw,620px);border-radius:10px;overflow:hidden;background:radial-gradient(circle,var(--rule) 3px,transparent 4px) 0 0/22px 22px}
+.skel::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,var(--bg) 50%,transparent);opacity:.7;animation:skel 1.4s linear infinite;transform:translateX(-100%)}
+.skel p{position:absolute;inset:0;margin:0;display:grid;place-items:center;font-size:15px;color:var(--ink2);z-index:1}
+@keyframes skel{to{transform:translateX(100%)}}
+@media (prefers-reduced-motion: reduce){.skel::after{animation:none}}
+#chart:focus{outline:none}
+#chart:focus-visible{outline:2px dashed var(--ink2);outline-offset:6px;border-radius:4px}
+@media(max-width:760px){.sizes{margin-left:0}}
+</style>
+<section class="band" style="padding-block:8px 0">
+  <div class="find-row">
+    <div class="srch" role="search">
+      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="q" type="search" placeholder="Search a title or artist" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="qList" aria-autocomplete="list" aria-label="Search works by title or artist">
+      <ul id="qList" role="listbox" hidden></ul>
+    </div>
+    <button id="rand" type="button" class="rand"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="currentColor"><ellipse cx="12" cy="16.2" rx="5.2" ry="4.4"/><ellipse cx="5.6" cy="10.4" rx="2.2" ry="2.8"/><ellipse cx="9.6" cy="6.4" rx="2.2" ry="2.9"/><ellipse cx="14.4" cy="6.4" rx="2.2" ry="2.9"/><ellipse cx="18.4" cy="10.4" rx="2.2" ry="2.8"/></g></svg>Show me a cat</button>
+  </div>
+  <div class="legend" id="legend" aria-label="Classification filter"></div>
+  <div class="ctl">
+    <label><input type="checkbox" id="onlyScan"> Only cats the museum's descriptions don't mention</label>
+    <label><input type="checkbox" id="onlySmall"> Only small cats (under 2% of the picture)</label>
+    <div class="sizes" id="sizes" aria-label="Circle size key"></div>
+  </div>
+</section>
+
+<style>
+.wrap{position:relative;margin-top:10px}
+#chart{display:block;width:100%;overflow:visible}
+#chart:not([height]){height:0}
+#chart text{font:12px Inter,sans-serif;fill:var(--ink2)}
+#chart .ann{font-size:13px;fill:var(--ink)}
+#chart circle{cursor:pointer;transition:opacity .2s}
+#chart circle.dim{opacity:.1}
+#chart circle.hot{stroke:var(--ink);stroke-width:2}
+.tip{position:absolute;pointer-events:none;background:var(--bg);color:var(--ink);border:1px solid var(--rule);box-shadow:0 6px 20px rgba(0,0,0,.14);border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.4;max-width:300px;opacity:0;transition:opacity .12s;z-index:5}
+.tip.on{opacity:1}
+.tip.pin{pointer-events:auto}
+.tip b{display:block;font-size:14px;margin-bottom:2px}
+.tip .k{color:var(--ink2)}
+.tip a{color:var(--ink);font-weight:600}
+</style>
+<section class="band" style="padding-top:4px">
+  <div class="wrap" id="wrap">
+    <svg id="chart" tabindex="0" role="application" aria-roledescription="timeline" aria-label="Timeline of cat artworks by year made. Use the left and right arrow keys to move between works, Enter to find the cat."></svg>
+    <div class="tip" id="tip" role="status"></div>
+  </div>
+  <div class="skel" id="loadMsg"><p>Loading 446 works…</p></div>
+</section>
+
+<style>
+.notes{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px 40px;border-top:1px solid var(--rule);padding-top:22px;font-size:15px;color:var(--ink2)}
+.notes h2{font:600 17px Inter,sans-serif;color:var(--ink);margin:0 0 6px}
+.notes p{margin:0 0 10px}
+details{margin-top:18px}
+summary{cursor:pointer;font-weight:600;color:var(--ink);min-height:44px;display:flex;align-items:center}
+.scroll{overflow:auto;max-height:520px;border:1px solid var(--rule);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:6px 10px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{position:sticky;top:0;background:var(--bg);color:var(--ink2);font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:760px){.notes{grid-template-columns:1fr}}
+</style>
+<section class="band" style="padding-top:0">
+  <div class="notes">
+    <div>
+      <h2>What the chart shows</h2>
+      <p>Works from the National Gallery of Art's open data (December 2026) where a reviewer looked at the picture and marked every domestic cat: 411 works whose descriptions mention a cat, and 35 found by an image-recognition scan that the descriptions miss. Two works with cats are left out: one has no year and one has no outlined cats. Lions, tigers and other wild or mythological cats, and works the reviewer could not decide on, are not shown.</p>
+      <p>Circles sit at the middle of each work's date range; 41 works are dated across more than 50 years. Area is proportional to the largest cat's share of the picture; the tiniest cats are drawn at a minimum size so they stay visible.</p>
+    </div>
+    <div>
+      <h2>Reading it</h2>
+      <p id="readout"></p>
+    </div>
+  </div>
+  <details id="tbl"><summary>Data table: all 446 works</summary><div class="scroll"><table><thead><tr><th>Year</th><th>Title</th><th>Artist</th><th>Classification</th><th>Cat covers</th><th></th></tr></thead><tbody id="tbody"></tbody></table></div></details>
+</section>
+
+<style>
+/* cat viewer */
+.dv{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:12px}
+.dv[hidden]{display:none}
+.dv-back{position:absolute;inset:0;background:rgba(12,12,12,.72);backdrop-filter:blur(6px);opacity:0;transition:opacity .25s}
+.dv.on .dv-back{opacity:1}
+.dv-card{position:relative;background:var(--bg);color:var(--ink);border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.45);padding:14px;max-width:calc(100vw - 24px);max-height:calc(100svh - 24px);overflow:auto;
+  transform:translateY(18px) scale(.94);opacity:0;transition:transform .45s cubic-bezier(.2,1.4,.4,1),opacity .2s}
+.dv.on .dv-card{transform:none;opacity:1}
+.dv-x{position:absolute;top:6px;right:8px;z-index:3;width:40px;height:40px;border:0;border-radius:50%;background:var(--chip);color:var(--ink);font:500 24px/1 Inter,sans-serif;cursor:pointer}
+.dv-stage{position:relative;overflow:hidden;border-radius:6px;background:var(--chip);margin:0 auto;touch-action:manipulation}
+.dv-cam{position:absolute;inset:0;transform-origin:0 0;will-change:transform}
+.dv-cam img{display:block;width:100%;height:100%;object-fit:fill;opacity:0;transition:opacity .4s}
+.dv-cam img.on{opacity:1}
+.dv-sharp{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;opacity:0;transition:opacity .5s;pointer-events:none}
+.dv-sharp.on{opacity:1}
+.dv-rings{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;transition:opacity .2s}
+.dv-rings.fade{opacity:0}
+.dv-rings rect{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:100;stroke-dashoffset:0;filter:drop-shadow(0 0 2px rgba(0,0,0,.8));opacity:.75}
+.dv-rings rect.on{stroke:#ffd23f;stroke-width:3;opacity:1;animation:dvDraw .7s ease-out both,dvPulse 1.6s .7s ease-in-out 2}
+.dv-stage.noimg{background:repeating-linear-gradient(135deg,var(--chip) 0 10px,var(--bg) 10px 20px);outline:1px solid var(--rule)}
+.dv-stage.noimg .dv-cam{display:none}
+.dv-stage.noimg .dv-rings rect{stroke:var(--ink);filter:none;opacity:1}
+@keyframes dvDraw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes dvPulse{50%{stroke-width:6;opacity:.7}}
+.dv-found{position:absolute;display:flex;align-items:center;gap:5px;transform:translate(-50%,-100%) scale(.3);opacity:0;pointer-events:none;
+  background:#ffd23f;color:#191919;font:600 13px Inter,sans-serif;padding:5px 10px 5px 8px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.35);white-space:nowrap}
+.dv-found.below{transform:translate(-50%,0) scale(.3)}
+.dv-found.on{animation:dvPop .55s cubic-bezier(.2,1.6,.4,1) forwards}
+.dv-found.below.on{animation-name:dvPopB}
+.dv-found svg{animation:dvWag .5s .5s ease-in-out 3}
+@keyframes dvPop{to{opacity:1;transform:translate(-50%,-100%) scale(1)}}
+@keyframes dvPopB{to{opacity:1;transform:translate(-50%,0) scale(1)}}
+@keyframes dvWag{50%{transform:rotate(-18deg)}}
+.dv-load{position:absolute;inset:0;display:none;place-items:center;grid-auto-flow:column;gap:8px;align-content:center;justify-content:center}
+.dv-load.on{display:grid}
+.dv-load span{width:10px;height:10px;border-radius:50%;background:var(--ink2);animation:dvBob .9s ease-in-out infinite}
+.dv-load span:nth-child(2){animation-delay:.15s}.dv-load span:nth-child(3){animation-delay:.3s}
+@keyframes dvBob{50%{transform:translateY(-8px);opacity:.4}}
+.dv-info{max-width:min(720px,100%);margin:12px auto 0;padding:0 4px}
+.dv-info h2{font:600 clamp(19px,2.2vw,24px)/1.2 Fraunces,Georgia,serif;margin:0 44px 4px 0}
+.dv-meta{margin:0;font-size:14px}.dv-meta span{color:var(--ink2)}
+.dv-note{margin:8px 0 0;font-size:14px;color:var(--ink)}
+.dv-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.dv-btns button,.dv-btns a{min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--rule);background:var(--chip);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.dv-btns button[hidden]{display:none}
+.dv-btns a{border-color:transparent;background:none;font-weight:600;padding-inline:6px}
+.dv-btns button:focus-visible,.dv-btns a:focus-visible,.dv-x:focus-visible{outline:2px solid var(--c0);outline-offset:2px}
+.dv-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:min(720px,100%);margin:10px auto 0;padding:0 4px}
+.dv-nav button{min-height:44px;min-width:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.dv-nav button:disabled{opacity:.3;cursor:default}
+.dv-nav button:focus-visible{outline:2px solid var(--c0);outline-offset:2px}
+#dvPos{font-size:13px;color:var(--ink2);text-align:center}
+@media(max-width:420px){.dv-nav button span{display:none}}
+button.find{font:500 12px Inter,sans-serif;padding:4px 10px;border-radius:999px;border:1px solid var(--rule);background:var(--chip);color:var(--ink);cursor:pointer;white-space:nowrap}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;margin-bottom:18px}
+.nav a{color:var(--ink);font-weight:600}
+.logo{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:600 20px/1 Fraunces,Georgia,serif;letter-spacing:-.01em}.logo:hover .logo-mark{transform:rotate(-8deg)}.logo-mark{flex:none;transition:transform .25s cubic-bezier(.2,1.6,.4,1)}
+</style>
+<script>
+{
+const NAMES = ["Prints", "Photographs", "Paintings", "Drawings", "Other"];
+const OTHER_NOTE = "Index of American Design, sculpture, portfolios, volumes";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const pct = s => s < 0.001 ? "under 0.1%" : (s < 0.01 ? (100*s).toFixed(2) : (100*s).toFixed(1)) + "%";
+const link = id => `https://www.nga.gov/collection/art-object-page.${id}.html`;
+let D = [], on = [1,1,1,1,1], onlyScan = false, onlySmall = false, nodes = [];
+// plain-language size of the cat
+const sizeWord = s => s < 0.005 ? "Tiny cat" : s < 0.02 ? "Small cat" : s < 0.15 ? "Medium-size cat" : "Big cat";
+const pctF = s => s < 0.001 ? "under 0.1%" : s < 0.1 ? (100*s).toFixed(1) + "%" : Math.round(100*s) + "%";
+window.catSize = s => `${sizeWord(s)}: ${pctF(s)} of the picture`;
+
+// circle area proportional to the cat's share of the picture; floor keeps the tiniest visible
+const RMAX = () => Math.max(8, Math.min(13, $("wrap").clientWidth / 95));
+let SMAX = 0.51;
+const radius = s => Math.max(1.7, RMAX() * Math.sqrt(s / SMAX));
+
+function sizeKey(){
+  const ex = [[0.01, "1%"], [0.1, "10%"], [0.5, "50%"]];
+  $("sizes").innerHTML = "Cat covers" + ex.map(([s, l]) => { const r = radius(s); return `<div><svg width="${2*r+2}" height="${2*r+2}"><circle cx="${r+1}" cy="${r+1}" r="${r}" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>${l}</div>`; }).join("") + "<span>of the picture</span>";
+}
+function legend(){
+  const n = [0,0,0,0,0]; D.forEach(d => n[d[2]]++);
+  $("legend").innerHTML = NAMES.map((nm, i) => `<button class="chip${on[i] ? "" : " off"}" data-i="${i}" aria-pressed="${!!on[i]}" title="${i === 4 ? esc(OTHER_NOTE) : "Show or hide"}"><i style="${i === 4 ? "border:2px solid var(--c4)" : "background:var(--c" + i + ")"}"></i>${nm} <em>${n[i]}</em></button>`).join("");
+}
+$("legend").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; const i = +b.dataset.i; on[i] = on[i] ? 0 : 1; if (!on.some(Boolean)) on = [1,1,1,1,1]; legend(); paint(); });
+$("onlyScan").addEventListener("change", e => { onlyScan = e.target.checked; paint(); });
+$("onlySmall").addEventListener("change", e => { onlySmall = e.target.checked; paint(); });
+
+// beeswarm: largest circles placed first, each at the free y nearest the axis
+function layout(W){
+  const m = {l: 18, r: 18}, y0 = 1420, y1 = 2030;
+  const X = yr => m.l + (yr - y0) / (y1 - y0) * (W - m.l - m.r);
+  const pts = D.map((d, i) => ({i, d, x: X(d[0]), r: radius(d[1]), y: 0})).sort((a, b) => b.r - a.r);
+  const placed = [];
+  for (const p of pts) {
+    const iv = [];
+    for (const q of placed) { const dx = Math.abs(p.x - q.x), rr = p.r + q.r + 1; if (dx < rr) { const h = Math.sqrt(rr*rr - dx*dx); iv.push([q.y - h, q.y + h]); } }
+    let best = 0;
+    if (iv.length) {
+      const cand = [0]; iv.forEach(([a, b]) => cand.push(a, b));
+      cand.sort((a, b) => Math.abs(a) - Math.abs(b));
+      best = cand.find(c => iv.every(([a, b]) => c <= a + 1e-6 || c >= b - 1e-6));
+    }
+    p.y = best; placed.push(p);
+  }
+  return {pts, X, m};
+}
+function draw(){
+  const svg = $("chart"), W = $("wrap").clientWidth; if (!W || !D.length) return;
+  const {pts, X} = layout(W);
+  const ext = Math.max(...pts.map(p => Math.abs(p.y) + p.r)) + 8, top = 34, H = top + 2*ext + 34, mid = top + ext;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
+  const step = W < 560 ? 200 : 100, ticks = [];
+  for (let y = 1500; y <= 2000; y += step) ticks.push(y);
+  let s = ticks.map(y => `<line x1="${X(y)}" x2="${X(y)}" y1="${top - 6}" y2="${H - 26}" stroke="var(--rule)"/><text x="${X(y)}" y="${H - 8}" text-anchor="middle">${y}</text>`).join("");
+  s += `<line x1="${X(1420)}" x2="${X(2030)}" y1="${mid}" y2="${mid}" stroke="var(--rule)"/>`;
+  const ax = X(1839);
+  s += `<line x1="${ax}" x2="${ax}" y1="${top - 22}" y2="${H - 26}" stroke="var(--ink2)" stroke-dasharray="3 4"/><text class="ann" x="${ax - 6}" y="${top - 12}" text-anchor="end">Photography is invented, 1839</text>`;
+  pts.forEach(p => { p.cx = p.x; p.cy = mid + p.y; });
+  nodes = pts.sort((a, b) => a.i - b.i).map(p => p);
+  s += pts.map(p => { const c = p.d[2], fill = c === 4 ? "none" : `var(--c${c})`, stroke = c === 4 ? "var(--c4)" : "var(--bg)";
+    return `<circle data-i="${p.i}" cx="${p.x.toFixed(1)}" cy="${(mid + p.y).toFixed(1)}" r="${p.r.toFixed(2)}" fill="${fill}" stroke="${stroke}" stroke-width="${c === 4 ? 1.6 : 0.8}"/>`; }).join("");
+  svg.innerHTML = s;
+  if (W < 560) svg.querySelector(".ann").textContent = "Photography, 1839";
+  const iad = pts.filter(p => p.d[8] === "Index of American Design");
+  if (iad.length > 20) { const tp = iad.reduce((m, p) => p.y - p.r < m.y - m.r ? p : m); const ix = X(1938);
+    const t = document.createElementNS("http://www.w3.org/2000/svg", "text"); t.setAttribute("class", "ann");
+    t.setAttribute("x", ix - 10); t.setAttribute("y", mid + tp.y - tp.r + 30); t.setAttribute("text-anchor", "end");
+    t.setAttribute("style", "paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round");
+    t.textContent = W < 560 ? "Index of American Design" : "Index of American Design: " + iad.length + " works"; svg.appendChild(t); }
+  paint(); sizeKey();
+}
+function paint(){
+  $("chart").querySelectorAll("circle[data-i]").forEach(el => { const d = D[+el.dataset.i]; el.classList.toggle("dim", !visible(+el.dataset.i)); });
+}
+
+// ---- picking: the nearest visible circle within reach of the pointer (a fingertip on touch screens)
+const visible = i => { const d = D[i]; return !!on[d[2]] && (!onlyScan || d[6]) && (!onlySmall || d[1] < 0.02); };
+function nearest(ev, reach){
+  const r = $("chart").getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top;
+  let best = null, bd = Infinity;
+  for (const p of nodes) { if (!visible(p.i)) continue;
+    const dd = Math.hypot(p.cx - x, p.cy - y) - p.r; if (dd < bd) { bd = dd; best = p; } }
+  return bd <= reach ? best : null;
+}
+const circleOf = i => $("chart").querySelector(`circle[data-i="${i}"]`);
+function showTip(el){
+  const d = D[+el.dataset.i], tip = $("tip"), wr = $("wrap").getBoundingClientRect(), b = el.getBoundingClientRect();
+  tip.innerHTML = `<b>${esc(d[3])}</b>${esc(d[4])}<br><span class="k">${esc(d[5])} · ${esc(d[8])}</span><br>${sizeWord(d[1])}: <b style="display:inline">${pctF(d[1])}</b> of the picture` +
+    (d[6] ? `<br><span class="k">Not in the museum's description; found by image scan</span>` : "") + `<br><span class="k">${matchMedia("(hover: hover)").matches ? "Click" : "Tap"} to find the cat</span>`;
+  tip.classList.add("on");
+  const tw = tip.offsetWidth, th = tip.offsetHeight; let x = b.left - wr.left + b.width/2 - tw/2, y = b.top - wr.top - th - 10;
+  x = Math.max(0, Math.min(x, wr.width - tw)); if (y < 0) y = b.bottom - wr.top + 10;
+  tip.style.left = x + "px"; tip.style.top = y + "px";
+  $("chart").querySelectorAll(".hot").forEach(c => c.classList.remove("hot")); el.classList.add("hot");
+}
+function hideTip(){ $("tip").classList.remove("on"); $("chart").querySelectorAll(".hot").forEach(c => c.classList.remove("hot")); }
+function openWork(i, from){ hideTip(); if (window.openCatViewer) window.openCatViewer(D[i], from || circleOf(i)); }
+let hoverI = -1, kbd = -1;
+$("chart").addEventListener("pointermove", e => {
+  if (e.pointerType !== "mouse") return;
+  const p = nearest(e, 6); const i = p ? p.i : -1;
+  if (i === hoverI) return; hoverI = i;
+  $("chart").style.cursor = p ? "pointer" : "default";
+  if (p) showTip(circleOf(i)); else hideTip();
+});
+$("chart").addEventListener("pointerleave", () => { hoverI = -1; hideTip(); });
+$("chart").addEventListener("click", e => {
+  const touch = e.pointerType === "touch" || e.pointerType === "pen" || (!e.pointerType && matchMedia("(pointer: coarse)").matches);
+  const p = nearest(e, touch ? 22 : 6);
+  if (!p) { hideTip(); return; }
+  const el = circleOf(p.i); kbd = p.i;
+  if (touch) { showTip(el); el.classList.add("hot"); setTimeout(() => openWork(p.i, el), 260); }   // show which work was picked, then open
+  else openWork(p.i, el);
+});
+// keyboard: arrows move through the works in date order, Enter opens
+function order(){ return nodes.filter(p => visible(p.i)).sort((a, b) => a.d[0] - b.d[0] || a.cy - b.cy).map(p => p.i); }
+window.catOrder = order;
+$("chart").addEventListener("keydown", e => {
+  const keys = {ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1, Home: "first", End: "last"};
+  if (e.key in keys) {
+    e.preventDefault(); const o = order(); if (!o.length) return;
+    let k = o.indexOf(kbd); const st = keys[e.key];
+    k = st === "first" ? 0 : st === "last" ? o.length - 1 : (k < 0 ? 0 : Math.max(0, Math.min(o.length - 1, k + st * (e.shiftKey ? 10 : 1))));
+    kbd = o[k]; const el = circleOf(kbd); showTip(el);
+    const b = el.getBoundingClientRect(); if (b.top < 80 || b.bottom > innerHeight - 40) el.scrollIntoView({block: "center", behavior: "smooth"});
+  } else if ((e.key === "Enter" || e.key === " ") && kbd >= 0) { e.preventDefault(); openWork(kbd); }
+  else if (e.key === "Escape") hideTip();
+});
+$("chart").addEventListener("focus", () => { if (kbd < 0 || !visible(kbd)) { const o = order(); kbd = o.length ? o[0] : -1; } if (kbd >= 0) showTip(circleOf(kbd)); });
+$("chart").addEventListener("blur", hideTip);
+document.addEventListener("keydown", e => { if (e.key === "Escape") hideTip(); });
+
+// ---- search and "Show me a cat"
+const fold = t => String(t).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+let hits = [], sel = -1;
+function mark(t, words){ let h = esc(t); words.forEach(w => { if (!w) return; const f = fold(t), j = f.indexOf(w); if (j >= 0) { const raw = t.slice(j, j + w.length); h = h.replace(esc(raw), `<mark>${esc(raw)}</mark>`); } }); return h; }
+function runSearch(){
+  const q = fold($("q").value.trim()), list = $("qList");
+  if (!q) { list.hidden = true; $("q").setAttribute("aria-expanded", "false"); return; }
+  const words = q.split(/\s+/);
+  hits = D.map((d, i) => i).filter(i => { const t = D[i].fold || (D[i].fold = fold(D[i][3] + " " + D[i][4])); return words.every(w => t.includes(w)); });
+  hits.sort((a, b) => D[a][0] - D[b][0]); sel = -1;
+  list.innerHTML = hits.length ? hits.slice(0, 40).map((i, k) => `<li role="option" id="qo${k}" data-i="${i}" aria-selected="false">${mark(D[i][3], words)}<span>${mark(D[i][4], words)} · ${esc(D[i][5])}</span></li>`).join("") +
+    (hits.length > 40 ? `<li class="none">${hits.length - 40} more: add another word to narrow it down</li>` : "")
+    : `<li class="none">No works match “${esc($("q").value.trim())}”</li>`;
+  list.hidden = false; $("q").setAttribute("aria-expanded", "true");
+}
+function pick(i){ $("qList").hidden = true; $("q").setAttribute("aria-expanded", "false"); kbd = i; openWork(i, $("q")); }
+$("q").addEventListener("input", runSearch);
+$("q").addEventListener("keydown", e => {
+  const opts = [...$("qList").querySelectorAll("li[data-i]")];
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") { if (!opts.length) return; e.preventDefault();
+    sel = (sel + (e.key === "ArrowDown" ? 1 : -1) + opts.length) % opts.length;
+    opts.forEach((o, k) => o.setAttribute("aria-selected", k === sel)); opts[sel].scrollIntoView({block: "nearest"}); $("q").setAttribute("aria-activedescendant", opts[sel].id); }
+  else if (e.key === "Enter") { const o = opts[sel >= 0 ? sel : 0]; if (o) { e.preventDefault(); pick(+o.dataset.i); } }
+  else if (e.key === "Escape") { $("qList").hidden = true; $("q").setAttribute("aria-expanded", "false"); }
+});
+$("qList").addEventListener("click", e => { const o = e.target.closest("li[data-i]"); if (o) pick(+o.dataset.i); });
+document.addEventListener("click", e => { if (!e.target.closest(".srch")) { $("qList").hidden = true; $("q").setAttribute("aria-expanded", "false"); } });
+$("q").addEventListener("focus", () => { if ($("q").value.trim()) runSearch(); });
+$("rand").addEventListener("click", () => { const o = order(); if (!o.length) return; const i = o[Math.floor(Math.random() * o.length)]; kbd = i; openWork(i, $("rand")); });
+
+function figures(){
+  const s = D.map(d => d[1]).sort((a, b) => a - b), med = s[Math.floor(s.length / 2)];
+  const small = D.filter(d => d[1] < 0.02).length, yrs = D.map(d => d[0]);
+  const F = [[D.length.toLocaleString(), "works with a confirmed cat"], [`${Math.round(Math.min(...yrs))}–${Math.round(Math.max(...yrs))}`, "span of years made"],
+             [pct(med), "median share of the picture"], [`${Math.round(100 * small / D.length)}%`, "of cats cover under 2%"]];
+  $("figs").innerHTML = F.map(([v, l]) => `<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
+  const big = D.slice().sort((a, b) => b[1] - a[1])[0];
+  const pre = D.filter(d => d[0] < 1845), preP = pre.filter(d => d[2] === 0).length, post = D.filter(d => d[0] >= 1950), postPh = post.filter(d => d[2] === 1).length;
+  $("readout").textContent = `Before 1845, ${preP} of ${pre.length} works here (${Math.round(100*preP/pre.length)}%) are prints. From 1950 on, ${postPh} of ${post.length} (${Math.round(100*postPh/post.length)}%) are photographs. ` +
+    `The biggest circles are cat portraits, led by ${big[4].split(",")[0]}'s ${big[3]} (${big[5]}), where the cat fills ${pct(big[1])} of the frame; the small circles are cats as background details.`;
+  $("tbody").innerHTML = D.map((d, i) => `<tr><td class="n">${Math.round(d[0])}</td><td><a href="${link(d[7])}" target="_blank" rel="noopener">${esc(d[3])}</a></td><td>${esc(d[4])}</td><td>${esc(d[8])}</td><td class="n">${pctF(d[1])}</td><td><button class="find" data-i="${i}" type="button">Find the cat</button></td></tr>`).join("");
+  $("tbody").onclick = e => { const b = e.target.closest("button.find"); if (b) openWork(+b.dataset.i, b); };
+}
+
+fetch("cats.json").then(r => r.json()).then(data => {
+  D = data; D.forEach((d, i) => d.idx = i); window.DOGS = D; window.catVisible = visible; SMAX = Math.max(...D.map(d => d[1])); $("loadMsg").remove(); legend(); figures(); draw();
+  if (window.catOpenFromHash) window.catOpenFromHash();
+  const ro = new ResizeObserver(() => { clearTimeout(ro.t); ro.t = setTimeout(draw, 120); }); ro.observe($("wrap"));
+}).catch(() => { $("loadMsg").innerHTML = "<p>The data file could not be loaded. Try refreshing the page.</p>"; $("loadMsg").style.animation = "none"; });
+}
+</script>
+<script src="viewer.js"></script>
+</body>
+</html>
