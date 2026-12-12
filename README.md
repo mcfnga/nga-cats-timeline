@@ -1,6 +1,6 @@
 # Cats in NGA Art
 
-An interactive beeswarm timeline of 445 National Gallery of Art works that show a cat.
+An interactive beeswarm timeline of 481 National Gallery of Art works that show a cat.
 Each circle is a work, placed at the middle of its date range, sized by how much of the
 picture the largest cat covers, and colored by classification.
 

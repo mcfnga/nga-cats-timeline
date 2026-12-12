@@ -10,7 +10,7 @@
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#ffd23f">
 
-<meta name="description" content="How 447 National Gallery of Art works with cats were found: museum records, two AI vision models, and a person checking every cat by eye.">
+<meta name="description" content="How 483 National Gallery of Art works with cats were found: museum records, two AI vision models, and a person checking every cat by eye.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -68,10 +68,10 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
   <p class="lede">Museum records say what a picture is about, not everything that's in it. A cat asleep by the fire or slipping past in a street scene often goes unmentioned. To find them, we combined the museum's own records, two AI vision models and a person who looked at every cat.</p>
 
   <div class="figs">
-    <div><b>447</b><span>works with at least one domestic cat</span></div>
-    <div><b>851</b><span>cats counted</span></div>
-    <div><b>35</b><span>works whose records never mention the cat</span></div>
-    <div><b>496</b><span>cats the AI missed, outlined by hand</span></div>
+    <div><b>483</b><span>works with at least one domestic cat</span></div>
+    <div><b>917</b><span>cats counted</span></div>
+    <div><b>71</b><span>works whose records never mention the cat</span></div>
+    <div><b>510</b><span>cats the AI missed, outlined by hand</span></div>
   </div>
 
   <p style="margin-top:22px">This is the sister project to <a href="https://dogsofnga.netlify.app/">Dogs in NGA Art</a>, and it uses the same method. Three things were done differently for cats: the slower, more thorough search ran on every known cat from the start; the AI's second opinion was taught cat look-alikes (dogs, tigers, leopards, owls, squirrels, mice); and all the human checking happened in one pass.</p>
@@ -99,6 +99,17 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
       <p>An NGA staff member went through all 595 pictures in one review, box by box: confirming real cats, rejecting look-alikes (dogs, lambs, a raccoon, a hen, a dragon, lions and leopards), and drawing a box around every cat the models missed. Pictures where boxes overlapped were checked again, and for a few crowded pictures the reviewer gave the count directly.</p>
       <p class="n">Result: <b>447 works</b> with <b>851</b> cats. <b>496</b> of the outlined cats were drawn by hand. <b>126</b> works whose records or scan suggested a cat show no domestic cat, and <b>21</b> remain undecided and are left out.</p>
     </li>
+    <li style="--c:var(--c0)">
+      <h3>Teach the model on our own cats, and scan again <span class="who">AI model 1, retrained</span></h3>
+      <p>The reviewed boxes became training data. A first attempt trained one detector on dogs and cats together; with about five dog boxes for every cat box, it learned to call almost everything a dog and found only 3% of held-back cats. A second, cat-only detector was trained instead: each cat picture counted three times, 500 dog pictures were added as "not a cat" examples, and its early layers were locked so it kept what it already knew about cats.</p>
+      <p>On 176 held-back cats it found <b>26%</b>, against 17% for the original detector, and <b>78%</b> of its cat boxes were right, against 53%. In photographs, its boxes were right 65% of the time, against 18%.</p>
+      <p>It then scanned the collection and flagged <b>922 works</b> not already reviewed.</p>
+    </li>
+    <li style="--c:var(--c1)">
+      <h3>Check the new finds by eye <span class="who h">Human in the loop</span></h3>
+      <p>The reviewer checked all 55 High-confidence finds, a random sample of 100 Medium and 100 Low, and the 24 remaining Medium finds that aren't photographs. Prints were the best hunting ground (10 of 12 High finds were cats); photographs were mostly wrong, with dogs, birds, a rabbit, a squirrel and a kettle taken for cats.</p>
+      <p class="n">Result: <b>36 more works</b> with <b>66</b> cats, none of them mentioned in the records. The 643 finds left unreviewed are mostly low-confidence photographs; the sample suggests they hold very few cats.</p>
+    </li>
     <li style="--c:var(--c2)">
       <h3>Measure and map <span class="who">Data</span></h3>
       <p>Each cat's box gives its share of the picture, which sets the size of its circle on the timeline and drives the zoom when you click a work. Each work is placed at the middle of its date range.</p>
@@ -119,7 +130,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
     <div class="bar"><span>Low</span><span class="track"><i style="width:22%"></i></span><span>22%</span></div>
   </div>
   <p class="k" style="font-size:15px">Overall, 35 of 82 (43%) were right, a little below the dog scan's 48%. Common false alarms were dogs, lambs and Muybridge's raccoons.</p>
-  <p>And the models missed much more than they found: on works where the records said a cat was present, they found it in about a third, and well over half the outlined cats on this site were drawn by hand.</p>
+  <p>And the models missed much more than they found: on works where the records said a cat was present, they found it in about a third, and more than half the outlined cats on this site were drawn by hand.</p>
 
   <div class="note"><p style="margin:0"><b>Why a human in the loop.</b> On their own, the models would have listed dozens of works with no cat and missed most of the cats that are there. They were useful for pointing a person at the right corners of 120,000 pictures. Every cat on this site was confirmed by a person looking at the artwork.</p></div>
 
@@ -128,7 +139,8 @@ td.n{text-align:right;font-variant-numeric:tabular-nums}
     <li>It is a reviewed list, not a guaranteed census. Cats that both the models and the records missed, and that the reviewer didn't spot, aren't counted.</li>
     <li>Domestic cats only. Wild and mythological cats are kept in a separate list.</li>
     <li>Most counts are one box per cat. In a few crowded pictures the reviewer gave the count, and two of those are estimates (about 36 and about 26 cats).</li>
-    <li>The 21 works the reviewer couldn't decide on, one work with no date and one with no outlined cats are not on the timeline.</li>
+    <li>The 27 works the reviewer couldn't decide on, one work with no date and one with no outlined cats are not on the timeline.</li>
+    <li>643 low-confidence finds from the second scan, mostly photographs, were not reviewed; a sample of them turned up very few cats.</li>
     <li>Images come from NGA's image service and are shown at no more than 900 pixels on the long side, for research use.</li>
   </ul>
 

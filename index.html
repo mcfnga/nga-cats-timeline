@@ -42,7 +42,7 @@ h1{font:600 clamp(30px,4.2vw,46px)/1.06 Fraunces,Georgia,serif;letter-spacing:-.
 
 <span>Cats in NGA Art</span></a><a href="about.html">How we found the cats →</a></nav>
   <h1>Prints carry the cats for five centuries, until photographs pull ahead after 1950</h1>
-  <p class="lede">Each circle is a National Gallery of Art work that shows a cat, placed at the year it was made. A circle's area is how much of the picture the cat covers; four in ten cats are small details. Hover over a circle for the work, or click or tap it to find the cat.</p>
+  <p class="lede">Each circle is a National Gallery of Art work that shows a cat, placed at the year it was made. A circle's area is how much of the picture the cat covers; nearly half the cats are small details. Hover over a circle for the work, or click or tap it to find the cat.</p>
   <div class="figs" id="figs"></div>
 </header>
 
@@ -120,7 +120,7 @@ h1{font:600 clamp(30px,4.2vw,46px)/1.06 Fraunces,Georgia,serif;letter-spacing:-.
     <svg id="chart" tabindex="0" role="application" aria-roledescription="timeline" aria-label="Timeline of cat artworks by year made. Use the left and right arrow keys to move between works, Enter to find the cat."></svg>
     <div class="tip" id="tip" role="status"></div>
   </div>
-  <div class="skel" id="loadMsg"><p>Loading 445 works…</p></div>
+  <div class="skel" id="loadMsg"><p>Loading 481 works…</p></div>
 </section>
 
 <style>
@@ -140,15 +140,15 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   <div class="notes">
     <div>
       <h2>What the chart shows</h2>
-      <p>Works from the National Gallery of Art's open data (December 2026) where a reviewer looked at the picture and marked every domestic cat: 410 works whose descriptions mention a cat, and 35 found by an image-recognition scan that the descriptions miss. Two works with cats are left out: one has no year and one has no outlined cats. Lions, tigers and other wild or mythological cats, and works the reviewer could not decide on, are not shown.</p>
-      <p>Circles sit at the middle of each work's date range; 41 works are dated across more than 50 years. Area is proportional to the largest cat's share of the picture; the tiniest cats are drawn at a minimum size so they stay visible.</p>
+      <p>Works from the National Gallery of Art's open data (December 2026) where a reviewer looked at the picture and marked every domestic cat: 410 works whose descriptions mention a cat, and 71 found by image-recognition scans that the descriptions miss. Two works with cats are left out: one has no year and one has no outlined cats. Lions, tigers and other wild or mythological cats, and works the reviewer could not decide on, are not shown.</p>
+      <p>Circles sit at the middle of each work's date range; 48 works are dated across more than 50 years. Area is proportional to the largest cat's share of the picture; the tiniest cats are drawn at a minimum size so they stay visible.</p>
     </div>
     <div>
       <h2>Reading it</h2>
       <p id="readout"></p>
     </div>
   </div>
-  <details id="tbl"><summary>Data table: all 445 works</summary><div class="scroll"><table><thead><tr><th>Year</th><th>Title</th><th>Artist</th><th>Classification</th><th>Cat covers</th><th></th></tr></thead><tbody id="tbody"></tbody></table></div></details>
+  <details id="tbl"><summary>Data table: all 481 works</summary><div class="scroll"><table><thead><tr><th>Year</th><th>Title</th><th>Artist</th><th>Classification</th><th>Cat covers</th><th></th></tr></thead><tbody id="tbody"></tbody></table></div></details>
 </section>
 
 <style>
